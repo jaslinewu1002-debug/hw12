@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>韓流魅力之旅 — 首爾秋季散策指南</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts: Noto Serif TC (標題雜誌感) & Noto Sans TC (內文易讀) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- 載入 Font Awesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        maple: '#C84B31',
+                        mapleDark: '#A33822',
+                        ginkgo: '#E6A23C',
+                        ginkgoLight: '#FDF6EC',
+                        warmBrown: '#6B4F4F',
+                        cream: '#FAF8F5',
+                        charcoal: '#2C2420',
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #2C2420;
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-serif-display {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        /* 秋季飄落楓葉／銀杏動畫 */
+        @keyframes fallingLeaf {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.78; }
+            85% { opacity: 0.78; }
+            100% { transform: translateY(105vh) translateX(95px) rotate(360deg); opacity: 0; }
+        }
+        .falling-leaf {
+            position: absolute;
+            top: -50px;
+            pointer-events: none;
+            animation: fallingLeaf linear infinite;
+            z-index: 5;
+        }
+
+        /* 滾動淡入動畫 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 卡片懸停立體動態 */
+        .autumn-card {
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .autumn-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 40px -12px rgba(44, 36, 32, 0.14), 0 8px 16px -8px rgba(200, 75, 49, 0.12);
+        }
+
+        /* 英雄區溫暖漸層遮罩 */
+        .hero-gradient {
+            background: linear-gradient(145deg, rgba(44, 36, 32, 0.84) 0%, rgba(107, 79, 79, 0.62) 52%, rgba(200, 75, 49, 0.68) 100%);
+        }
+
+        /* 側邊收藏抽屜動畫 */
+        .drawer-transition {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-maple selection:text-white">
+
+    <!-- 1. 固定式毛玻璃頂部導覽列 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-cream/85 backdrop-blur-lg border-b border-ginkgo/25 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <a href="#home" class="flex items-center gap-3 group shrink-0">
+                    <span class="w-10 h-10 rounded-full bg-gradient-to-br from-maple to-ginkgo text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-leaf text-sm"></i>
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-black text-base sm:text-lg tracking-wide text-charcoal leading-none">韓流魅力之旅</span>
+                        <span class="text-[10px] font-bold text-maple tracking-[0.2em] mt-1">SEOUL AUTUMN</span>
+                    </div>
+                </a>
+
+                <div class="hidden xl:flex items-center space-x-7 text-sm font-medium text-warmBrown">
+                    <a href="#spots" class="hover:text-maple transition-colors">精選景點</a>
+                    <a href="#map" class="hover:text-maple transition-colors">旅遊地圖</a>
+                    <a href="#itinerary" class="hover:text-maple transition-colors">一日動線</a>
+                    <a href="#season" class="hover:text-maple transition-colors">秋季亮點</a>
+                    <a href="#food-style" class="hover:text-maple transition-colors">美食穿搭</a>
+                    <a href="#checklist" class="hover:text-maple transition-colors">出發清單</a>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="toggleDrawer(true)" class="relative px-3.5 py-2 rounded-full bg-ginkgoLight hover:bg-ginkgo/25 text-charcoal border border-ginkgo/40 text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5" aria-label="開啟我的收藏">
+                        <i class="fa-solid fa-heart text-maple"></i>
+                        <span class="hidden sm:inline">我的收藏</span>
+                        <span id="fav-badge" class="ml-0.5 min-w-[20px] h-5 px-1.5 rounded-full bg-maple text-white text-[11px] font-bold flex items-center justify-center">0</span>
+                    </button>
+
+                    <button onclick="downloadWebsite()" class="px-3.5 sm:px-4 py-2 rounded-full bg-maple hover:bg-mapleDark text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-download"></i>
+                        <span class="hidden sm:inline">下載網頁 (.html)</span>
+                        <span class="sm:hidden">下載</span>
+                    </button>
+
+                    <button id="mobile-menu-btn" class="xl:hidden p-2 rounded-xl text-charcoal hover:bg-ginkgo/20 transition-colors" aria-label="開啟選單">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden xl:hidden bg-cream/95 backdrop-blur-md border-b border-ginkgo/25 px-4 pt-2 pb-4 space-y-1.5 shadow-lg">
+            <a href="#spots" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-ginkgo/15">精選景點</a>
+            <a href="#map" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-ginkgo/15">旅遊地圖</a>
+            <a href="#itinerary" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-ginkgo/15">一日動線</a>
+            <a href="#season" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-ginkgo/15">秋季亮點</a>
+            <a href="#food-style" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-ginkgo/15">美食穿搭</a>
+            <a href="#checklist" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-ginkgo/15">出發清單</a>
+        </div>
+    </nav>
+
+    <!-- 2. 英雄區塊 (Hero Section) -->
+    <section id="home" class="relative min-h-[96vh] flex flex-col justify-center pt-24 pb-14 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=1920&q=80"
+             alt="首爾秋季浪漫街景"
+             onerror="this.src='https://placehold.co/1920x1080/2C2420/E6A23C?text=SEOUL+AUTUMN+TRAVEL'"
+             class="absolute inset-0 w-full h-full object-cover scale-105">
+        <div class="absolute inset-0 hero-gradient"></div>
+
+        <!-- 飄落楓葉／銀杏微動畫 -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <i class="fa-solid fa-leaf text-ginkgo/65 text-2xl falling-leaf" style="left: 7%; animation-duration: 9.5s; animation-delay: 0s;"></i>
+            <i class="fa-solid fa-leaf text-maple/65 text-xl falling-leaf" style="left: 22%; animation-duration: 12.5s; animation-delay: 2s;"></i>
+            <i class="fa-solid fa-leaf text-amber-300/55 text-3xl falling-leaf" style="left: 44%; animation-duration: 11s; animation-delay: 1s;"></i>
+            <i class="fa-solid fa-leaf text-orange-400/60 text-2xl falling-leaf" style="left: 69%; animation-duration: 10s; animation-delay: 3.5s;"></i>
+            <i class="fa-solid fa-leaf text-ginkgo/55 text-xl falling-leaf" style="left: 88%; animation-duration: 13s; animation-delay: 0.5s;"></i>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center text-white my-auto py-8">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-ginkgoLight text-xs sm:text-sm font-medium tracking-[0.15em] mb-7">
+                <i class="fa-solid fa-sparkles text-ginkgo"></i>
+                AUTUMN IN SEOUL • TRAVEL MAGAZINE
+            </span>
+
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-tight mb-6 drop-shadow-md">
+                韓流魅力之旅
+                <span class="block text-ginkgo mt-3 text-2xl sm:text-4xl md:text-5xl font-bold tracking-wide">— 首爾秋季散策指南</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-cream/90 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+                漫步在金黃銀杏灑落的百年石牆路、換上韓服走進朝鮮古宮，午後逛明洞嚐熱騰騰街頭小吃，傍晚登上南山首爾塔俯瞰璀璨夜景。
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#spots" class="w-full sm:w-auto px-8 py-4 rounded-full bg-ginkgo hover:bg-amber-500 text-charcoal font-bold shadow-xl hover:shadow-2xl transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>探索景點</span>
+                </a>
+                <a href="#map" class="w-full sm:w-auto px-8 py-4 rounded-full bg-maple hover:bg-mapleDark text-white font-bold border border-white/25 shadow-xl hover:shadow-2xl transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>查看地圖</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 4 項精緻微透明數據指標卡 -->
+        <div class="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 mt-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-3xl p-5 text-center text-white shadow-lg">
+                    <div class="font-serif text-2xl sm:text-3xl font-black text-ginkgo">9–11 月</div>
+                    <div class="text-xs sm:text-sm text-cream/90 mt-1.5 font-medium">最佳季節</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-3xl p-5 text-center text-white shadow-lg">
+                    <div class="font-serif text-2xl sm:text-3xl font-black text-ginkgo">15–22°C</div>
+                    <div class="text-xs sm:text-sm text-cream/90 mt-1.5 font-medium">平均氣溫</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-3xl p-5 text-center text-white shadow-lg">
+                    <div class="font-serif text-2xl sm:text-3xl font-black text-ginkgo">4 處</div>
+                    <div class="text-xs sm:text-sm text-cream/90 mt-1.5 font-medium">精選地標</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-3xl p-5 text-center text-white shadow-lg">
+                    <div class="font-serif text-2xl sm:text-3xl font-black text-ginkgo">1–3 日</div>
+                    <div class="text-xs sm:text-sm text-cream/90 mt-1.5 font-medium">建議天數</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 四大精選景點區 (#spots) -->
+    <section id="spots" class="py-24 bg-white border-b border-ginkgo/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <span class="text-maple font-bold text-xs tracking-[0.25em] uppercase">Curated Destinations</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-black text-charcoal mt-2">四大精選秋季景點</h2>
+                <div class="w-16 h-1 bg-ginkgo mx-auto mt-4 rounded-full"></div>
+                <p class="text-warmBrown text-sm sm:text-base mt-3 max-w-2xl mx-auto">結合傳統歷史古宮、金黃銀杏石牆路、時尚商圈與百萬夜景地標，點擊愛心即可收藏至您的專屬行程。</p>
+            </div>
+
+            <!-- 分類篩選膠囊按鈕 -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-12 reveal">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold bg-maple text-white shadow-md transition-all">全部景點</button>
+                <button data-filter="history" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream text-charcoal border border-ginkgo/35 hover:border-maple transition-all">歷史文化</button>
+                <button data-filter="nature" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream text-charcoal border border-ginkgo/35 hover:border-maple transition-all">自然風景</button>
+                <button data-filter="shopping" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream text-charcoal border border-ginkgo/35 hover:border-maple transition-all">購物美食</button>
+                <button data-filter="night" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-cream text-charcoal border border-ginkgo/35 hover:border-maple transition-all">浪漫夜景</button>
+            </div>
+
+            <div id="attractions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal"></div>
+        </div>
+    </section>
+
+    <!-- 4. 純粹版 Google 我的地圖 (#map) -->
+    <section id="map" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-10 reveal">
+            <span class="text-maple font-bold text-xs tracking-[0.25em] uppercase">Interactive Map</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-black text-charcoal mt-2">互動式首爾秋季旅遊地圖</h2>
+            <div class="w-16 h-1 bg-ginkgo mx-auto mt-4 rounded-full"></div>
+            <p class="text-warmBrown text-sm sm:text-base mt-3 max-w-2xl mx-auto">透過「Google 我的地圖」直接拖曳、縮放並點擊自訂景點標記，快速規劃您的首爾秋季散策動線。</p>
+        </div>
+
+        <!-- 單一質感 Google 我的地圖嵌入視窗 -->
+        <div class="bg-white rounded-[24px] p-4 sm:p-6 border border-ginkgo/25 shadow-xl shadow-charcoal/5 reveal">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 px-1">
+                <div class="flex items-center gap-3 text-sm font-bold text-charcoal">
+                    <span class="w-10 h-10 rounded-full bg-maple/10 text-maple flex items-center justify-center text-base shrink-0">
+                        <i class="fa-brands fa-google"></i>
+                    </span>
+                    <div>
+                        <span class="font-serif text-base sm:text-lg">Google 我的地圖 — 首爾秋季自訂標記</span>
+                        <p class="text-xs font-normal text-warmBrown mt-0.5">涵蓋景福宮、德壽宮石牆路、明洞商圈與南山首爾塔完整位置標記。</p>
+                    </div>
+                </div>
+                <a href="https://www.google.com/maps/d/u/1/viewer?mid=1NKR1Br8amr8UjPVUFKM58CeqjhWDi94" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-ginkgoLight hover:bg-ginkgo/30 text-charcoal border border-ginkgo/40 text-xs font-bold transition-all shrink-0 shadow-sm">
+                    <i class="fa-solid fa-up-right-from-square text-maple"></i>
+                    <span>在新分頁開啟地圖</span>
+                </a>
+            </div>
+            <div class="w-full h-[420px] lg:h-[560px] rounded-[20px] overflow-hidden border border-ginkgo/30 shadow-inner bg-cream">
+                <iframe src="https://www.google.com/maps/d/u/1/embed?mid=1NKR1Br8amr8UjPVUFKM58CeqjhWDi94&ehbc=2E312F" class="w-full h-full border-0" loading="lazy" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 首爾秋季一日遊黃金動線時間軸 (#itinerary) -->
+    <section id="itinerary" class="py-24 bg-white border-y border-ginkgo/20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <span class="text-maple font-bold text-xs tracking-[0.25em] uppercase">Golden Route</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-black text-charcoal mt-2">首爾秋季一日遊黃金動線</h2>
+                <div class="w-16 h-1 bg-ginkgo mx-auto mt-4 rounded-full"></div>
+                <p class="text-warmBrown text-sm sm:text-base mt-3">從晨間古宮到璀璨夜景，串聯美食咖啡廳休息時段的最順暢散策節奏。</p>
+            </div>
+
+            <div class="relative border-l-4 border-ginkgo/40 ml-4 sm:ml-8 space-y-8 pl-6 sm:pl-10 reveal">
+                <div class="relative autumn-card bg-cream rounded-[20px] p-6 border border-ginkgo/25 shadow-sm">
+                    <span class="absolute -left-[38px] sm:-left-[54px] top-6 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-maple text-white flex items-center justify-center text-xs shadow-md border-4 border-white">
+                        <i class="fa-solid fa-sun"></i>
+                    </span>
+                    <div class="flex flex-wrap items-center gap-3 mb-2">
+                        <span class="px-3 py-1 rounded-full bg-maple/10 text-maple font-bold text-xs sm:text-sm">09:00</span>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-charcoal">景福宮韓服拍照</h3>
+                    </div>
+                    <p class="text-sm text-warmBrown leading-relaxed">趁上午光線柔和換上韓服免費入宮，欣賞光化門守門將換崗儀式與秋葉映照的香遠亭、慶會樓。</p>
+                </div>
+
+                <div class="relative autumn-card bg-cream rounded-[20px] p-6 border border-ginkgo/25 shadow-sm">
+                    <span class="absolute -left-[38px] sm:-left-[54px] top-6 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-ginkgo text-charcoal flex items-center justify-center text-xs shadow-md border-4 border-white">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </span>
+                    <div class="flex flex-wrap items-center gap-3 mb-2">
+                        <span class="px-3 py-1 rounded-full bg-ginkgoLight text-warmBrown font-bold text-xs sm:text-sm">12:00</span>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-charcoal">德壽宮石牆路散步＆咖啡午餐</h3>
+                    </div>
+                    <p class="text-sm text-warmBrown leading-relaxed">沿著金黃銀杏落葉鋪滿的百年石牆漫步，順道在周邊特色咖啡廳與餐廳歇腳，感受濃郁韓劇氛圍。</p>
+                </div>
+
+                <div class="relative autumn-card bg-cream rounded-[20px] p-6 border border-ginkgo/25 shadow-sm">
+                    <span class="absolute -left-[38px] sm:-left-[54px] top-6 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-maple text-white flex items-center justify-center text-xs shadow-md border-4 border-white">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </span>
+                    <div class="flex flex-wrap items-center gap-3 mb-2">
+                        <span class="px-3 py-1 rounded-full bg-maple/10 text-maple font-bold text-xs sm:text-sm">15:00</span>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-charcoal">明洞商圈逛街＆街頭小吃</h3>
+                    </div>
+                    <p class="text-sm text-warmBrown leading-relaxed">採購秋季最新韓系服飾與美妝，待傍晚攤販開張，大啖黑糖堅果糖餅、魚板湯與辣炒年糕。</p>
+                </div>
+
+                <div class="relative autumn-card bg-cream rounded-[20px] p-6 border border-ginkgo/25 shadow-sm">
+                    <span class="absolute -left-[38px] sm:-left-[54px] top-6 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-charcoal text-ginkgo flex items-center justify-center text-xs shadow-md border-4 border-white">
+                        <i class="fa-solid fa-moon"></i>
+                    </span>
+                    <div class="flex flex-wrap items-center gap-3 mb-2">
+                        <span class="px-3 py-1 rounded-full bg-charcoal/10 text-charcoal font-bold text-xs sm:text-sm">18:00</span>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-charcoal">南山首爾塔夕陽與百萬夜景</h3>
+                    </div>
+                    <p class="text-sm text-warmBrown leading-relaxed">搭乘南山纜車或 01A 循環巴士上山，收藏浪漫愛情鎖牆、秋日夕陽餘暉與首爾市區璀璨燈火。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 秋季 6 大亮點與賞楓銀杏進度條指標 (#season) -->
+    <section id="season" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-14 reveal">
+            <span class="text-maple font-bold text-xs tracking-[0.25em] uppercase">Autumn Highlights</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-black text-charcoal mt-2">秋季 6 大必體驗亮點</h2>
+            <div class="w-16 h-1 bg-ginkgo mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14 reveal">
+            <div class="autumn-card bg-white rounded-[24px] p-7 border border-ginkgo/25 shadow-sm">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-temperature-half"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-charcoal mb-2">舒適宜人氣候（9–11 月）</h3>
+                <p class="text-sm text-warmBrown leading-relaxed">秋高氣爽少雨，平均氣溫 <strong>15–22°C</strong>，最適合長時間戶外散步與拍照。</p>
+            </div>
+            <div class="autumn-card bg-white rounded-[24px] p-7 border border-ginkgo/25 shadow-sm">
+                <div class="w-12 h-12 rounded-2xl bg-red-100 text-maple flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-charcoal mb-2">極致楓紅銀杏季</h3>
+                <p class="text-sm text-warmBrown leading-relaxed">10 月下旬至 11 月上旬迎來最燦爛高峰，全城染上金黃與火紅層次。</p>
+            </div>
+            <div class="autumn-card bg-white rounded-[24px] p-7 border border-ginkgo/25 shadow-sm">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-moon"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-charcoal mb-2">夜間古宮與燈節慶典</h3>
+                <p class="text-sm text-warmBrown leading-relaxed">秋季限定開放的景福宮夜遊與清溪川燈光節，呈現迷人的夜間文化風情。</p>
+            </div>
+            <div class="autumn-card bg-white rounded-[24px] p-7 border border-ginkgo/25 shadow-sm">
+                <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-camera-retro"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-charcoal mb-2">韓服體驗黃金期</h3>
+                <p class="text-sm text-warmBrown leading-relaxed">涼爽不悶熱，穿著傳統韓服漫步古宮石牆，輕鬆拍出質感穿越風大片。</p>
+            </div>
+            <div class="autumn-card bg-white rounded-[24px] p-7 border border-ginkgo/25 shadow-sm">
+                <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-shirt"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-charcoal mb-2">韓系層次穿搭季</h3>
+                <p class="text-sm text-warmBrown leading-relaxed">風衣、毛呢大衣與針織衫紛紛登場，輕鬆融入首爾街頭時尚氛圍。</p>
+            </div>
+            <div class="autumn-card bg-white rounded-[24px] p-7 border border-ginkgo/25 shadow-sm">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-charcoal mb-2">漢江草地秋日野餐</h3>
+                <p class="text-sm text-warmBrown leading-relaxed">微風徐徐最適合在漢江公園體驗自助煮拉麵與外送炸雞的愜意午後。</p>
+            </div>
+        </div>
+
+        <!-- 賞楓銀杏進度條指標 -->
+        <div class="bg-white rounded-[24px] p-6 sm:p-8 border border-ginkgo/30 shadow-sm reveal">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div>
+                    <h3 class="font-serif text-xl font-black text-charcoal flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-maple"></i>
+                        首爾賞楓／銀杏變色進度條指標
+                    </h3>
+                    <p class="text-xs sm:text-sm text-warmBrown mt-1">掌握最佳出發時機，欣賞最絢爛的秋季色彩</p>
+                </div>
+                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-maple text-white text-xs font-bold w-fit">
+                    推薦高峰：10 月下旬–11 月上旬
+                </span>
+            </div>
+
+            <div class="w-full h-5 rounded-full bg-gradient-to-r from-emerald-500 via-ginkgo via-50% to-maple relative overflow-hidden shadow-inner mb-6">
+                <div class="absolute right-0 top-0 bottom-0 w-1/5 bg-gradient-to-r from-maple to-warmBrown"></div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 text-center sm:text-left">
+                <div class="bg-cream rounded-2xl p-4 border border-emerald-200">
+                    <span class="text-xs font-black text-emerald-600">9 月初–9 月底</span>
+                    <h4 class="font-bold text-charcoal text-sm mt-1">初秋綠意期</h4>
+                    <p class="text-xs text-warmBrown mt-1">氣候轉涼，適合散步與漢江野餐。</p>
+                </div>
+                <div class="bg-cream rounded-2xl p-4 border border-ginkgo/40">
+                    <span class="text-xs font-black text-amber-600">10 月中旬</span>
+                    <h4 class="font-bold text-charcoal text-sm mt-1">漸層變色期</h4>
+                    <p class="text-xs text-warmBrown mt-1">銀杏與楓葉開始轉色，層次豐富。</p>
+                </div>
+                <div class="bg-ginkgoLight rounded-2xl p-4 border-2 border-maple shadow-sm">
+                    <span class="text-xs font-black text-maple">10 月下旬–11 月上旬</span>
+                    <h4 class="font-bold text-charcoal text-sm mt-1">楓紅銀杏高峰</h4>
+                    <p class="text-xs text-warmBrown mt-1">金黃與火紅交織，最推薦的黃金期！</p>
+                </div>
+                <div class="bg-cream rounded-2xl p-4 border border-warmBrown/30">
+                    <span class="text-xs font-black text-warmBrown">11 月中旬</span>
+                    <h4 class="font-bold text-charcoal text-sm mt-1">落葉浪漫期</h4>
+                    <p class="text-xs text-warmBrown mt-1">滿地金黃地毯，宛如韓劇電影畫面。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 韓流美食與秋季洋蔥式穿搭靈感 (#food-style) -->
+    <section id="food-style" class="py-24 bg-white border-y border-ginkgo/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <span class="text-maple font-bold text-xs tracking-[0.25em] uppercase">Food & Fashion</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-black text-charcoal mt-2">韓流美食＆秋季洋蔥式穿搭靈感</h2>
+                <div class="w-16 h-1 bg-ginkgo mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal">
+                <div class="bg-cream rounded-[24px] p-6 sm:p-8 border border-ginkgo/25 shadow-sm">
+                    <h3 class="font-serif text-2xl font-black text-charcoal mb-6 flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-maple/10 text-maple flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-bowl-food"></i>
+                        </span>
+                        明洞與周邊必吃美食
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <div class="bg-white rounded-2xl p-4 text-center border border-ginkgo/20 hover:border-maple transition-colors">
+                            <div class="text-2xl mb-2">🥞</div>
+                            <h4 class="font-bold text-charcoal text-sm">黑糖堅果糖餅</h4>
+                            <p class="text-[11px] text-warmBrown mt-1">熱呼呼爆漿甜食</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 text-center border border-ginkgo/20 hover:border-maple transition-colors">
+                            <div class="text-2xl mb-2">🍢</div>
+                            <h4 class="font-bold text-charcoal text-sm">韓式魚板湯</h4>
+                            <p class="text-[11px] text-warmBrown mt-1">秋夜暖胃必喝</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 text-center border border-ginkgo/20 hover:border-maple transition-colors">
+                            <div class="text-2xl mb-2">🌶️</div>
+                            <h4 class="font-bold text-charcoal text-sm">辣炒年糕</h4>
+                            <p class="text-[11px] text-warmBrown mt-1">明洞街頭經典</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 text-center border border-ginkgo/20 hover:border-maple transition-colors">
+                            <div class="text-2xl mb-2">🥟</div>
+                            <h4 class="font-bold text-charcoal text-sm">明洞餃子</h4>
+                            <p class="text-[11px] text-warmBrown mt-1">米其林必比登推薦</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 text-center border border-ginkgo/20 hover:border-maple transition-colors">
+                            <div class="text-2xl mb-2">🍗</div>
+                            <h4 class="font-bold text-charcoal text-sm">炸雞配啤酒</h4>
+                            <p class="text-[11px] text-warmBrown mt-1">韓劇經典宵夜</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 text-center border border-ginkgo/20 hover:border-maple transition-colors">
+                            <div class="text-2xl mb-2">🍜</div>
+                            <h4 class="font-bold text-charcoal text-sm">漢江煮拉麵</h4>
+                            <p class="text-[11px] text-warmBrown mt-1">露天野餐必備</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-cream rounded-[24px] p-6 sm:p-8 border border-ginkgo/25 shadow-sm">
+                    <h3 class="font-serif text-2xl font-black text-charcoal mb-6 flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-ginkgo/20 text-amber-600 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-vest-patches"></i>
+                        </span>
+                        15–22°C 韓系洋蔥式穿搭指南
+                    </h3>
+                    <p class="text-xs sm:text-sm text-warmBrown mb-5">首爾秋季早晚溫差約 8–10°C，建議採用 <strong>4 層次洋蔥式穿搭</strong>，兼顧保暖與上鏡度。</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-4 bg-white rounded-2xl p-3.5 border border-ginkgo/20">
+                            <span class="w-8 h-8 rounded-full bg-ginkgo text-charcoal font-black text-sm flex items-center justify-center shrink-0">1</span>
+                            <div>
+                                <h4 class="font-bold text-charcoal text-sm">內搭：親膚薄長袖／發熱衣</h4>
+                                <p class="text-xs text-warmBrown">室內暖氣與正午陽光下單穿舒適透氣。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white rounded-2xl p-3.5 border border-ginkgo/20">
+                            <span class="w-8 h-8 rounded-full bg-ginkgo text-charcoal font-black text-sm flex items-center justify-center shrink-0">2</span>
+                            <div>
+                                <h4 class="font-bold text-charcoal text-sm">中層：針織衫／寬鬆毛衣背心</h4>
+                                <p class="text-xs text-warmBrown">營造韓系層次感，搭配古宮銀杏超好拍。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white rounded-2xl p-3.5 border border-ginkgo/20">
+                            <span class="w-8 h-8 rounded-full bg-maple text-white font-black text-sm flex items-center justify-center shrink-0">3</span>
+                            <div>
+                                <h4 class="font-bold text-charcoal text-sm">外層：卡其風衣／毛呢長大衣</h4>
+                                <p class="text-xs text-warmBrown">擋風又俐落，完美呼應秋季暖色調。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white rounded-2xl p-3.5 border border-ginkgo/20">
+                            <span class="w-8 h-8 rounded-full bg-warmBrown text-white font-black text-sm flex items-center justify-center shrink-0">4</span>
+                            <div>
+                                <h4 class="font-bold text-charcoal text-sm">配件：暖色圍巾＋好走球鞋</h4>
+                                <p class="text-xs text-warmBrown">南山塔夜間吹風必備圍巾，徒步整天不累腳。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. 互動式行李＆出發前檢核表 (#checklist) -->
+    <section id="checklist" class="py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="text-center mb-10 reveal">
+            <span class="text-maple font-bold text-xs tracking-[0.25em] uppercase">Travel Checklist</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-black text-charcoal mt-2">互動式行李＆出發前檢核表</h2>
+            <div class="w-16 h-1 bg-ginkgo mx-auto mt-4 rounded-full"></div>
+            <p class="text-warmBrown text-sm sm:text-base mt-3">點擊勾選確認行前準備，狀態會自動儲存於瀏覽器中。</p>
+        </div>
+
+        <div class="bg-white rounded-[24px] p-6 sm:p-8 border border-ginkgo/30 shadow-sm reveal">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-charcoal mb-3">
+                <span><i class="fa-solid fa-suitcase-rolling text-maple mr-1.5"></i>準備完成度：<span id="checklist-percent" class="text-maple font-black ml-1">0%</span></span>
+                <button onclick="resetChecklist()" class="px-3.5 py-1.5 rounded-full bg-ginkgoLight hover:bg-maple hover:text-white text-charcoal text-xs font-bold border border-ginkgo/35 transition-all">
+                    <i class="fa-solid fa-rotate-left mr-1"></i>重設清單
+                </button>
+            </div>
+            <div class="w-full h-3.5 bg-cream rounded-full overflow-hidden border border-ginkgo/25 mb-6">
+                <div id="checklist-bar" class="h-full bg-gradient-to-r from-ginkgo to-maple rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <div id="checklist-items" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+    </section>
+
+    <!-- 9. 簡潔質感頁尾 -->
+    <footer class="bg-charcoal text-cream py-16 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-maple to-ginkgo text-white mb-4 shadow-lg">
+                <i class="fa-solid fa-leaf text-xl"></i>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-black tracking-widest text-ginkgo">SEOUL AUTUMN</h2>
+            <p class="text-sm text-cream/80 mt-3">韓流魅力之旅 — 首爾秋季散策指南</p>
+
+            <div class="flex flex-wrap justify-center gap-3 mt-8">
+                <a href="#home" class="px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all inline-flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-up"></i> 回到頂部
+                </a>
+                <button onclick="downloadWebsite()" class="px-6 py-2.5 rounded-full bg-ginkgo hover:bg-amber-500 text-charcoal text-xs font-bold transition-all inline-flex items-center gap-2">
+                    <i class="fa-solid fa-download"></i> 下載網頁 (.html)
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 我的收藏側邊抽屜 -->
+    <div id="fav-drawer-overlay" onclick="toggleDrawer(false)" class="fixed inset-0 z-[90] bg-charcoal/60 backdrop-blur-sm hidden"></div>
+    <aside id="fav-drawer" class="fixed top-0 right-0 bottom-0 z-[95] w-full max-w-sm bg-cream shadow-2xl border-l border-ginkgo/30 flex flex-col transform translate-x-full drawer-transition">
+        <div class="p-5 bg-white border-b border-ginkgo/25 flex items-center justify-between">
+            <h3 class="font-serif text-lg font-black text-charcoal flex items-center gap-2">
+                <i class="fa-solid fa-heart text-maple"></i> 我的收藏景點
+            </h3>
+            <button onclick="toggleDrawer(false)" class="w-8 h-8 rounded-full hover:bg-ginkgo/20 text-charcoal flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div id="fav-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+        <div class="p-4 bg-white border-t border-ginkgo/25">
+            <button onclick="clearFavorites()" class="w-full py-2.5 rounded-xl border border-maple/30 text-maple hover:bg-maple hover:text-white text-sm font-bold transition-all">
+                <i class="fa-regular fa-trash-can mr-1.5"></i> 清空所有收藏
+            </button>
+        </div>
+    </aside>
+
+    <!-- 景點詳細資訊燈箱 Modal -->
+    <div id="spot-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-charcoal/75 backdrop-blur-sm">
+        <div class="bg-cream rounded-[24px] max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-ginkgo/30 relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-charcoal/75 hover:bg-maple text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- 訊息提示 Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] px-6 py-3 rounded-full bg-charcoal text-white text-sm font-medium shadow-xl flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-10 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-ginkgo"></i>
+        <span id="toast-msg">提示訊息</span>
+    </div>
+
+    <script>
+        // ================= 四大景點資料 =================
+        const spots = [
+            {
+                id: 'deoksugung',
+                mapOrder: 2,
+                name: '德壽宮石牆路',
+                korean: '덕수궁돌담길',
+                coords: [37.5658, 126.9752],
+                categories: ['history', 'nature'],
+                tags: ['自然風景', '歷史文化'],
+                image: '01.jpg',
+                address: '首爾特別市中區世宗大路99（德壽宮一帶，正門大漢門左側）',
+                shortDesc: '首爾市中心最具浪漫氣息的林蔭街道，金黃銀杏與火紅楓葉交織百年石牆，韓劇迷必訪。',
+                highlights: [
+                    '欣賞金黃銀杏落葉鋪滿石板路的秋季限定美景。',
+                    '適合情侶與朋友外帶熱咖啡悠閒散步拍照。',
+                    '可順遊貞洞展望台，免費俯瞰德壽宮秋色全景。'
+                ],
+                transport: '地鐵 1 號線或 2 號線至「市廳站」步行即可抵達。',
+                recTime: '12:00',
+                duration: '1–1.5 小時',
+                bestTime: '中午至午後 12:00–15:00（陽光斜灑最美）',
+                nearby: '德壽宮、首爾市立美術館、清溪川',
+                labelDir: 'left',
+                labelOffset: [-20, -24]
+            },
+            {
+                id: 'gyeongbokgung',
+                mapOrder: 1,
+                name: '景福宮',
+                korean: '경복궁',
+                coords: [37.5796, 126.9770],
+                categories: ['history', 'nature'],
+                tags: ['歷史文化', '自然風景'],
+                image: '02.jpg',
+                address: '韓國首爾特別市鐘路區社稷路161',
+                shortDesc: '建於 1395 年朝鮮王朝最具代表性的宮殿，氣候涼爽非常適合租借韓服拍照與賞銀杏楓葉。',
+                highlights: [
+                    '穿著韓服即可免費入場，拍出夢幻穿越風古宮大片。',
+                    '香遠亭與慶會樓倒映秋葉的湖面是必拍取景點。',
+                    '可於光化門廣場觀賞莊嚴的守門將換崗儀式。'
+                ],
+                transport: '地鐵 3 號線至「景福宮站」5 號出口步行約 5 分鐘／公車 1020、7025。',
+                recTime: '09:00',
+                duration: '2.5–3 小時',
+                bestTime: '上午 09:00–11:30（避開午後人潮）',
+                nearby: '北村韓屋村、三清洞、土俗村蔘雞湯',
+                labelDir: 'right',
+                labelOffset: [20, -24]
+            },
+            {
+                id: 'myeongdong',
+                mapOrder: 3,
+                name: '明洞商圈',
+                korean: '명동 상권',
+                coords: [37.5636, 126.9827],
+                categories: ['shopping'],
+                tags: ['購物美食'],
+                image: '03.jpg',
+                address: '南韓首爾特別市中區明洞2街',
+                shortDesc: '聚集美妝、韓系服飾百貨與街頭小吃的熱鬧商圈，秋季換季採購與體驗首爾夜生活首選。',
+                highlights: [
+                    '入手秋季新品大衣、風衣、針織衫與熱門美妝。',
+                    '傍晚夜市開張，必吃黑糖堅果糖餅、魚板湯與辣炒年糕。',
+                    '民間換錢所密集且匯率優良，自由行換匯超方便。'
+                ],
+                transport: '地鐵 4 號線「明洞站」6 號出口步行即可抵達。',
+                recTime: '15:00',
+                duration: '2–3 小時',
+                bestTime: '下午至傍晚 15:00–18:00（小吃攤熱鬧開張）',
+                nearby: '明洞聖堂、樂天百貨總店、南大門市場',
+                labelDir: 'right',
+                labelOffset: [20, -24]
+            },
+            {
+                id: 'namsan',
+                mapOrder: 4,
+                name: '南山首爾塔',
+                korean: '남산서울타워',
+                coords: [37.5512, 126.9882],
+                categories: ['nature', 'night'],
+                tags: ['浪漫夜景', '自然風景'],
+                image: '04.jpg',
+                address: '韓國首爾特別市龍山區南山公園路105號',
+                shortDesc: '首爾最具代表性的城市地標，秋季步道滿山楓紅，可一次收藏浪漫愛情鎖、夕陽與百萬夜景。',
+                highlights: [
+                    '南山公園步道沿途紅葉黃葉繽紛，非常適合登高健行。',
+                    '秋葉映襯下的浪漫愛情鎖牆，情侶與好友必合影。',
+                    '傍晚登塔俯瞰落日餘暉與璀璨首爾城市燈火。'
+                ],
+                transport: '明洞站 3 號出口步行搭南山纜車，或忠武路站 2 號出口搭 01A 循環巴士。',
+                recTime: '18:00',
+                duration: '1.5–2 小時',
+                bestTime: '傍晚 17:30–19:30（夕陽與夜景一次看）',
+                nearby: '南山公園步道、明洞商圈',
+                labelDir: 'bottom',
+                labelOffset: [0, 8]
+            }
+        ];
+
+        // ================= 滾動淡入動畫 =================
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ================= 我的收藏 =================
+        let favorites = JSON.parse(localStorage.getItem('seoul_autumn_favs') || '[]');
+
+        function saveFavorites() {
+            localStorage.setItem('seoul_autumn_favs', JSON.stringify(favorites));
+            updateFavUI();
+        }
+
+        function toggleFavorite(id, event) {
+            if (event) event.stopPropagation();
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(item => item !== id);
+                showToast('已從收藏移除');
+            } else {
+                favorites.push(id);
+                showToast('已加入我的收藏');
+            }
+            saveFavorites();
+            const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+            renderSpots(activeFilter);
+        }
+
+        function clearFavorites() {
+            favorites = [];
+            saveFavorites();
+            const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+            renderSpots(activeFilter);
+            showToast('已清空所有收藏');
+        }
+
+        function updateFavUI() {
+            document.getElementById('fav-badge').textContent = favorites.length;
+            const list = document.getElementById('fav-list');
+            if (favorites.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-12 text-warmBrown/70">
+                        <i class="fa-regular fa-heart text-4xl mb-3 text-ginkgo"></i>
+                        <p class="text-sm font-medium">目前還沒有收藏的景點</p>
+                        <p class="text-xs mt-1">點擊景點卡片上的愛心即可加入！</p>
+                    </div>`;
+                return;
+            }
+            list.innerHTML = favorites.map(id => {
+                const spot = spots.find(s => s.id === id);
+                if (!spot) return '';
+                return `
+                    <div class="bg-white rounded-2xl p-3 border border-ginkgo/25 flex items-center gap-3 shadow-sm">
+                        <img src="${spot.image}" alt="${spot.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-charcoal text-sm truncate">${spot.name}</h4>
+                            <p class="text-[11px] text-maple truncate">${spot.korean}</p>
+                            <button onclick="openModal('${spot.id}'); toggleDrawer(false);" class="text-[11px] font-bold text-warmBrown hover:text-maple mt-1">查看詳情 →</button>
+                        </div>
+                        <button onclick="toggleFavorite('${spot.id}')" class="p-2 text-warmBrown/60 hover:text-maple transition-colors" title="移除">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>`;
+            }).join('');
+        }
+
+        function toggleDrawer(open) {
+            const drawer = document.getElementById('fav-drawer');
+            const overlay = document.getElementById('fav-drawer-overlay');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden';
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // ================= 渲染四大景點卡片 =================
+        function renderSpots(filter = 'all') {
+            const grid = document.getElementById('attractions-grid');
+            const filtered = filter === 'all' ? spots : spots.filter(s => s.categories.includes(filter));
+
+            grid.innerHTML = filtered.map(spot => {
+                const isFav = favorites.includes(spot.id);
+                return `
+                <article class="autumn-card bg-cream rounded-[24px] overflow-hidden border border-ginkgo/25 shadow-sm flex flex-col">
+                    <div class="relative h-64 overflow-hidden cursor-pointer" onclick="openModal('${spot.id}')">
+                        <img src="${spot.image}" alt="${spot.name}" onerror="this.src='https://placehold.co/800x500/2C2420/E6A23C?text=${encodeURIComponent(spot.name)}'" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        <div class="absolute top-4 left-4 flex flex-wrap gap-1.5">
+                            ${spot.tags.map(t => `<span class="px-3 py-1 rounded-full bg-charcoal/75 backdrop-blur-md text-ginkgo text-[11px] font-bold">${t}</span>`).join('')}
+                        </div>
+                        <button onclick="toggleFavorite('${spot.id}', event)" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-white shadow-md flex items-center justify-center transition-transform active:scale-90" aria-label="收藏景點">
+                            <i class="${isFav ? 'fa-solid text-maple' : 'fa-regular text-warmBrown'} fa-heart text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-2 mb-2.5">
+                                <h3 class="font-serif text-2xl font-black text-charcoal">${spot.name}</h3>
+                                <span class="text-sm font-bold text-maple">${spot.korean}</span>
+                            </div>
+                            <p class="text-sm text-warmBrown leading-relaxed mb-4">${spot.shortDesc}</p>
+                            <div class="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-ginkgo/25 mb-5">
+                                <span class="text-xs text-warmBrown truncate"><i class="fa-solid fa-location-dot text-maple mr-1.5"></i>${spot.address}</span>
+                                <button onclick="copyAddress('${spot.address}')" class="px-2.5 py-1 rounded-lg bg-ginkgoLight hover:bg-ginkgo/30 text-charcoal text-[11px] font-bold shrink-0 transition-colors">
+                                    複製地址
+                                </button>
+                            </div>
+                        </div>
+                        <button onclick="openModal('${spot.id}')" class="w-full py-3 rounded-xl bg-charcoal hover:bg-maple text-white text-sm font-bold transition-colors flex items-center justify-center gap-2">
+                            <span>查看詳細資訊</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function openModal(id) {
+            const spot = spots.find(s => s.id === id);
+            if (!spot) return;
+            const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${spot.coords[0]},${spot.coords[1]}`;
+            document.getElementById('modal-content').innerHTML = `
+                <img src="${spot.image}" alt="${spot.name}" class="w-full h-64 object-cover rounded-t-[24px]">
+                <div class="p-6 sm:p-8">
+                    <div class="flex flex-wrap gap-1.5 mb-2">
+                        ${spot.tags.map(t => `<span class="px-3 py-1 rounded-full bg-maple/10 text-maple text-xs font-bold">${t}</span>`).join('')}
+                    </div>
+                    <div class="flex flex-wrap items-baseline gap-3 mb-3">
+                        <h3 class="font-serif text-2xl sm:text-3xl font-black text-charcoal">${spot.name}</h3>
+                        <span class="text-base text-ginkgo font-bold">${spot.korean}</span>
+                    </div>
+                    <p class="text-sm text-warmBrown leading-relaxed mb-5">${spot.shortDesc}</p>
+
+                    <div class="flex flex-wrap items-center gap-2.5 text-sm text-warmBrown bg-white p-3.5 rounded-xl border border-ginkgo/30 mb-6">
+                        <i class="fa-solid fa-location-dot text-maple shrink-0"></i>
+                        <span class="flex-1 min-w-[200px] font-medium">${spot.address}</span>
+                        <div class="flex gap-2">
+                            <button onclick="copyAddress('${spot.address}')" class="px-3 py-1.5 rounded-lg bg-ginkgoLight hover:bg-ginkgo/30 text-charcoal text-xs font-bold transition-colors">
+                                <i class="fa-regular fa-copy mr-1"></i>複製地址
+                            </button>
+                            <a href="${googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-maple hover:bg-mapleDark text-white text-xs font-bold transition-colors">
+                                <i class="fa-solid fa-diamond-turn-right mr-1"></i>Google 地圖
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 text-xs">
+                        <div class="bg-white p-3 rounded-xl border border-ginkgo/20">
+                            <div class="text-maple font-bold mb-1"><i class="fa-regular fa-clock mr-1"></i>推薦停留</div>
+                            <div class="text-charcoal font-medium">${spot.duration}</div>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-ginkgo/20">
+                            <div class="text-maple font-bold mb-1"><i class="fa-solid fa-camera mr-1"></i>最佳拍照時段</div>
+                            <div class="text-charcoal font-medium">${spot.bestTime}</div>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-ginkgo/20">
+                            <div class="text-maple font-bold mb-1"><i class="fa-solid fa-shoe-prints mr-1"></i>周邊順遊建議</div>
+                            <div class="text-charcoal font-medium">${spot.nearby}</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-serif text-base font-bold text-charcoal mb-2"><i class="fa-solid fa-leaf text-maple mr-1.5"></i>秋季特色</h4>
+                            <ul class="space-y-2 text-sm text-warmBrown bg-white p-4 rounded-2xl border border-ginkgo/20">
+                                ${spot.highlights.map(h => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-ginkgo mt-1"></i><span>${h}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-base font-bold text-charcoal mb-2"><i class="fa-solid fa-train-subway text-maple mr-1.5"></i>交通方式</h4>
+                            <p class="text-sm text-warmBrown bg-white p-4 rounded-2xl border border-ginkgo/20 leading-relaxed">${spot.transport}</p>
+                        </div>
+                    </div>
+                </div>`;
+            const modal = document.getElementById('spot-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('spot-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('spot-modal').addEventListener('click', e => {
+            if (e.target.id === 'spot-modal') closeModal();
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-maple', 'text-white', 'font-bold', 'shadow-md');
+                    b.classList.add('bg-cream', 'text-charcoal', 'font-medium', 'border', 'border-ginkgo/35');
+                });
+                btn.classList.remove('bg-cream', 'text-charcoal', 'font-medium', 'border', 'border-ginkgo/35');
+                btn.classList.add('active', 'bg-maple', 'text-white', 'font-bold', 'shadow-md');
+                renderSpots(btn.dataset.filter);
+            });
+        });
+
+        // ================= 互動式行李檢核表 (含 localStorage) =================
+        const defaultChecklist = [
+            { id: 'c1', label: '護照與電子機票（效期 6 個月以上）', checked: false },
+            { id: 'c2', label: 'T-money 交通卡（地鐵、公車與超商）', checked: false },
+            { id: 'c3', label: 'eSIM / 韓國上網 SIM 卡', checked: false },
+            { id: 'c4', label: '韓系保暖外套（風衣 / 大衣）與圍巾', checked: false },
+            { id: 'c5', label: '轉接頭（韓國 220V 雙圓孔）', checked: false },
+            { id: 'c6', label: 'Naver Map App（韓國導航必備）', checked: false },
+            { id: 'c7', label: '景福宮韓服體驗預約確認', checked: false },
+            { id: 'c8', label: '行動電源與好走球鞋', checked: false }
+        ];
+
+        let checklistData = JSON.parse(localStorage.getItem('seoul_autumn_checklist') || 'null') || JSON.parse(JSON.stringify(defaultChecklist));
+
+        function saveChecklist() {
+            localStorage.setItem('seoul_autumn_checklist', JSON.stringify(checklistData));
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-items');
+            container.innerHTML = checklistData.map(item => `
+                <label class="flex items-center gap-3 p-4 rounded-2xl border cursor-pointer transition-all ${item.checked ? 'bg-ginkgoLight border-maple/50' : 'bg-cream border-ginkgo/25 hover:border-ginkgo'}">
+                    <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleCheck('${item.id}')" class="w-5 h-5 accent-maple rounded cursor-pointer shrink-0">
+                    <span class="text-sm font-medium ${item.checked ? 'line-through text-warmBrown/60' : 'text-charcoal'}">${item.label}</span>
+                </label>`).join('');
+
+            const done = checklistData.filter(i => i.checked).length;
+            const pct = Math.round((done / checklistData.length) * 100);
+            document.getElementById('checklist-percent').textContent = `${pct}% (${done}/${checklistData.length})`;
+            document.getElementById('checklist-bar').style.width = `${pct}%`;
+        }
+
+        function toggleCheck(id) {
+            const item = checklistData.find(i => i.id === id);
+            if (item) item.checked = !item.checked;
+            saveChecklist();
+            renderChecklist();
+        }
+
+        function resetChecklist() {
+            checklistData = JSON.parse(JSON.stringify(defaultChecklist));
+            saveChecklist();
+            renderChecklist();
+            showToast('已重設出發前檢核表');
+        }
+
+        // ================= 工具函式 =================
+        function copyAddress(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製中韓文地址至剪貼簿！');
+            } catch (err) {
+                showToast('複製失敗，請手動選取');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+            }, 2500);
+        }
+
+        function downloadWebsite() {
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'seoul-autumn-travel.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('開始下載 seoul-autumn-travel.html！');
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // 初始化
+        renderSpots('all');
+        updateFavUI();
+        renderChecklist();
+    </script>
+</body>
+</html>
